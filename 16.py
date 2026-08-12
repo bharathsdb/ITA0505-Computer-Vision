@@ -1,0 +1,19 @@
+import cv2
+
+image = cv2.imread("images.jpeg")
+
+if image is None:
+    print("Error: Image not found!")
+    exit()
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
+sobely = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
+
+cv2.imshow("Original Image", image)
+cv2.imshow("Sobel X", sobelx)
+cv2.imshow("Sobel Y", sobely)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
